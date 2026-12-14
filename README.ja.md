@@ -11,7 +11,8 @@
   <img alt="Node.js 24" src="https://img.shields.io/badge/Node.js-24-16756f?style=flat-square">
   <img alt="PostgreSQL" src="https://img.shields.io/badge/Database-PostgreSQL-336791?style=flat-square">
   <img alt="ホーム画面に追加できるウェブアプリ" src="https://img.shields.io/badge/Web-PWA-5a469d?style=flat-square">
-  <img alt="Docker 対応" src="https://img.shields.io/badge/Deploy-Docker-1465aa?style=flat-square">
+  <a href="https://github.com/yugaofei/word-review/actions/workflows/image.yml"><img alt="テストと公開" src="https://github.com/yugaofei/word-review/actions/workflows/image.yml/badge.svg?branch=main"></a>
+  <a href="https://github.com/yugaofei/word-review/pkgs/container/word-review"><img alt="GHCR イメージ" src="https://img.shields.io/badge/GHCR-linux%2Famd64-1465aa?style=flat-square"></a>
 </p>
 
 ![小小复习家のホーム画面と英文の書き取り画面](docs/preview.png)
@@ -21,6 +22,14 @@
 アプリの表示言語は中国語（簡体字）です。以下では、操作の際に目印になる画面上の表記をかっこ内に示します。
 
 ## はじめに
+
+Docker を使う場合は、[署名済みイメージ](https://github.com/yugaofei/word-review/pkgs/container/word-review)を取得し、[導入ガイド（中国語）](docs/deployment.md)に従って PostgreSQL とログイン情報を設定してください。
+
+```sh
+docker pull ghcr.io/yugaofei/word-review:latest
+```
+
+### ソースコードから起動する
 
 Node.js 24 と空の PostgreSQL データベースを用意します。接続するユーザーには、テーブルとインデックスを作成する権限が必要です。
 

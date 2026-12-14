@@ -11,7 +11,8 @@
   <img alt="Node.js 24" src="https://img.shields.io/badge/Node.js-24-16756f?style=flat-square">
   <img alt="PostgreSQL" src="https://img.shields.io/badge/Database-PostgreSQL-336791?style=flat-square">
   <img alt="Progressive web app" src="https://img.shields.io/badge/Web-PWA-5a469d?style=flat-square">
-  <img alt="Docker" src="https://img.shields.io/badge/Deploy-Docker-1465aa?style=flat-square">
+  <a href="https://github.com/yugaofei/word-review/actions/workflows/image.yml"><img alt="Test and publish" src="https://github.com/yugaofei/word-review/actions/workflows/image.yml/badge.svg?branch=main"></a>
+  <a href="https://github.com/yugaofei/word-review/pkgs/container/word-review"><img alt="GHCR image" src="https://img.shields.io/badge/GHCR-linux%2Famd64-1465aa?style=flat-square"></a>
 </p>
 
 ![Dashboard and sentence practice in Word Review](docs/preview.png)
@@ -21,6 +22,14 @@ Word Review is a self-hosted app for families learning English. Add the words an
 The app interface is in Simplified Chinese. In the screenshots below, the labels in parentheses match the buttons in the app.
 
 ## Quick start
+
+For Docker, pull the [signed image](https://github.com/yugaofei/word-review/pkgs/container/word-review) and follow the [deployment guide (Chinese)](docs/deployment.md) to configure PostgreSQL and login credentials.
+
+```sh
+docker pull ghcr.io/yugaofei/word-review:latest
+```
+
+### Run from source
 
 Start with Node.js 24 and an empty PostgreSQL database. The database user needs permission to create tables and indexes.
 

@@ -11,7 +11,8 @@
   <img alt="Node.js 24" src="https://img.shields.io/badge/Node.js-24-16756f?style=flat-square">
   <img alt="PostgreSQL" src="https://img.shields.io/badge/Database-PostgreSQL-336791?style=flat-square">
   <img alt="可安装的网页应用" src="https://img.shields.io/badge/Web-PWA-5a469d?style=flat-square">
-  <img alt="支持 Docker" src="https://img.shields.io/badge/Deploy-Docker-1465aa?style=flat-square">
+  <a href="https://github.com/yugaofei/word-review/actions/workflows/image.yml"><img alt="测试与发布" src="https://github.com/yugaofei/word-review/actions/workflows/image.yml/badge.svg?branch=main"></a>
+  <a href="https://github.com/yugaofei/word-review/pkgs/container/word-review"><img alt="GHCR 镜像" src="https://img.shields.io/badge/GHCR-linux%2Famd64-1465aa?style=flat-square"></a>
 </p>
 
 ![家庭英语默写应用的学习首页和句子练习页](docs/preview.png)
@@ -19,6 +20,14 @@
 小小复习家是一款可以自己部署的家庭英语默写应用。把孩子这周学的词句录进去，每天打开就能看到该复习的内容。写到一半忘了拼法，可以先听一遍发音，再试着写下来。
 
 ## 快速开始
+
+使用 Docker 可直接拉取[签名镜像](https://github.com/yugaofei/word-review/pkgs/container/word-review)。请先按[部署指南](docs/deployment.md)配置 PostgreSQL 和登录口令。
+
+```sh
+docker pull ghcr.io/yugaofei/word-review:latest
+```
+
+### 从源码运行
 
 准备好 Node.js 24 和一个空的 PostgreSQL 数据库，然后在终端运行以下命令。
 
