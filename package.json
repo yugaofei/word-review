@@ -1,0 +1,22 @@
+{
+  "name": "word-review-pwa",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "start": "node src/server.js",
+    "dev": "node --watch src/server.js",
+    "test": "node --test test/*.test.js",
+    "test:visual": "node test/visual-check.js"
+  },
+  "dependencies": {
+    "compression": "^1.7.5",
+    "express": "^4.21.2",
+    "helmet": "^8.0.0",
+    "lucide": "^0.468.0",
+    "pg": "^8.13.1"
+  },
+  "devDependencies": {
+    "playwright-core": "^1.63.0"
+  }
+}
