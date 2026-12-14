@@ -5,3 +5,9 @@
 !src/**
 !public/
 !public/**
+public/voices8/
+public/tempo.js
+**/*.mp3
+**/.env*
+**/*.pem
+**/*.key
