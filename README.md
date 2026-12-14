@@ -1,47 +1,75 @@
-# 小小复习家
+<p align="center">
+  <img src="public/icons/icon-192.png" width="80" height="80" alt="小小复习家应用图标">
+</p>
+<h1 align="center">小小复习家</h1>
+<p align="center"><strong>孩子在纸上写，家长一起批改，应用安排下一次复习。</strong></p>
+<p align="center">
+  <a href="#快速开始">快速开始</a> · <a href="#一轮默写">一轮默写</a> · <a href="#复习规则">复习规则</a> · <a href="docs/deployment.md">部署指南</a>
+</p>
+<p align="center">
+  <img alt="Node.js 24" src="https://img.shields.io/badge/Node.js-24-16756f?style=flat-square">
+  <img alt="PostgreSQL" src="https://img.shields.io/badge/Database-PostgreSQL-336791?style=flat-square">
+  <img alt="可安装的网页应用" src="https://img.shields.io/badge/Web-PWA-5a469d?style=flat-square">
+  <img alt="支持 Docker" src="https://img.shields.io/badge/Deploy-Docker-1465aa?style=flat-square">
+</p>
 
-给孩子练习英语默写的家庭应用。家长录入单词、短语和句子，孩子看中文在纸上默写，一轮写完后集中批改。程序根据每次的掌握情况安排下次复习。
+![家庭英语默写应用的学习首页和句子练习页](docs/preview.png)
 
-## V8 功能
+小小复习家是一款可以自己部署的家庭英语默写应用。把孩子这周学的词句录进去，每天打开就能看到该复习的内容。写到一半忘了拼法，可以先听一遍发音，再试着写下来。
 
-- 每日任务最多 15 题，完成后可加练。周末复习每轮最多 25 题。
-- 支持英式和美式发音、常速和慢速重听。默写听过提示后，最高可评为「全部写对」。批改时重听不影响评分。
-- 可查看学习统计、需要加强的内容和近期批改记录，修正评分后重算复习进度。
-- 支持安装到 iPad 主屏幕。复习、提交和同步记录需要连接服务器。
+## 快速开始
 
-## 本地运行
-
-准备 Node.js 24、npm 和一个独立的 PostgreSQL 数据库。数据库用户需要有建表和创建索引的权限。首次启动时程序会自动初始化表结构。
-
-1. 运行 `npm ci` 安装依赖。
-2. 复制 `.env.example` 为 `.env`。填写 `DATABASE_URL`，格式为 `postgresql://用户名:密码@localhost:5432/数据库名`。特殊字符请使用 URL 编码。
-3. 给 `CHILD_PIN` 和 `ADMIN_PIN` 设置不同的口令，用 `node -e "console.log(require('node:crypto').randomBytes(32).toString('hex'))"` 生成 `SESSION_SECRET`。保留 `AUTH_DISABLED=false`。空库可设置 `SEED_DEMO=true` 添加示例。
-4. 运行 `node --env-file=.env src/server.js`，访问 <http://localhost:3000/>。
-
-## 批量导入
-
-在家长模式下进入内容管理，每行一条，以 `|` 分隔英文、中文和可选备注。
-
-```text
-apple | 苹果 | an apple
-How are you? | 你好吗？
-```
-
-## 测试与部署
-
-`npm test` 运行复习间隔和评分测试，无需连接数据库。可选的 `npm run test:visual` 需要先启动本地应用，并将 `CHROMIUM_PATH` 指向 Chromium 或 Chrome 的可执行文件。可用 `APP_URL` 指定测试地址。
-
-应用使用 Express 提供页面和 API，需要持续运行的 Node.js 服务及 PostgreSQL。使用 Docker 时，可在项目根目录运行以下命令。请先将 `.env` 中的数据库主机改为容器可访问的地址。
+准备好 Node.js 24 和一个空的 PostgreSQL 数据库，然后在终端运行以下命令。
 
 ```sh
-docker build -t word-review .
-docker run --rm --env-file .env -p 127.0.0.1:3000:3000 word-review
+git clone https://github.com/yugaofei/word-review.git
+cd word-review
+npm ci
+cp .env.example .env
 ```
 
-生产镜像启用了 Secure Cookie，请配置 HTTPS 反向代理。默认在网站根路径运行，也支持 `BASE_PATH=/review`。提交代码不会自动部署到服务器。
+在 `.env` 中填好数据库连接、孩子口令、家长口令和会话密钥。第一次体验可设置 `SEED_DEMO=true`，应用只在空库中添加示例。详见[配置说明和 Docker 部署](docs/deployment.md)。
 
-## 数据与音频
+```sh
+node --env-file=.env src/server.js
+```
 
-仓库保存应用源码、测试和示例配置。真实题库、复习历史和登录配置需单独备份。请勿提交数据库、口令、私钥或照片。
+打开 [localhost:3000](http://localhost:3000/)，进入家长模式添加内容，或用孩子模式开始练习。
 
-预生成音频和对应的个性化语速表独立保管。没有音频文件时，播放器会尝试使用设备上的英语语音。要恢复原有音色和语速，请在部署副本中放入配套的 `public/voices8/` 和 `public/tempo.js`，再构建镜像。请勿将含个人题库信息的资源推送到仓库。
+## 一轮默写
+
+| 1 · 查看今日任务 | 2 · 看中文写英文 | 3 · 一起批改 |
+| :---: | :---: | :---: |
+| [![首页](docs/home.png)](docs/home.png) | [![句子默写](docs/practice.png)](docs/practice.png) | [![逐题批改](docs/marking.png)](docs/marking.png) |
+| 每天最多 15 题，完成后可加练 | 英式与美式发音可切换，也可慢速重听 | 一轮写完才显示答案，按实际情况逐题评分 |
+
+以上截图使用演示数据。点击图片可查看大图。
+
+在家长模式下，按单元批量添加单词、短语和句子。每行一项，第三列备注可以省略。
+
+```text
+butterfly | 蝴蝶 | a blue butterfly
+sing in the tree | 在树上唱歌
+The bird sings in the tree. | 小鸟在树上唱歌。
+```
+
+## 复习规则
+
+复习间隔分为 **1、3、7、14、30、60、90 天**七档。每道题单独记录进度。比如今天第一次默写 `butterfly`，完整写对后 3 天再见，漏写一个字母则明天再练。
+
+| 这次写得怎么样 | 下次安排 |
+| --- | --- |
+| 没写出来 | 回到第一档，明天再练 |
+| 有小错误 | 退一档，明天再练 |
+| 全部写对 | 前进一档 |
+| 又快又准 | 前进两档，最长间隔 90 天 |
+
+默写时听过提示，最高可评为「全部写对」。批改时重听不影响评分。发现评错了，可在最近 20 轮记录中更正，应用会重新计算这道题的复习进度。
+
+周末每轮最多 25 题，优先回顾本周错题和薄弱内容。手机和平板都可以使用，iPad 用户还可以从 Safari 添加到主屏幕。
+
+## 开发与数据
+
+- [部署指南](docs/deployment.md)涵盖运行配置、Docker、发音资源和数据迁移。应用需要后端和数据库，练习与提交需要联网。
+- `npm test` 运行间隔算法和评分测试，不需要数据库。[复习算法](src/scheduler.js)和[评分逻辑](src/review-policy.js)可以独立阅读。
+- 仓库不含家庭题库、学习记录、私人音频或登录凭据。自建站点请保持登录验证开启。
