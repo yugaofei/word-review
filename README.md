@@ -2,6 +2,7 @@
   <img src="public/icons/icon-192.png" width="80" height="80" alt="小小复习家应用图标">
 </p>
 <h1 align="center">小小复习家</h1>
+<p align="center"><strong>简体中文</strong> · <a href="README.en.md">English</a> · <a href="README.ja.md">日本語</a></p>
 <p align="center"><strong>孩子在纸上写，家长一起批改，应用安排下一次复习。</strong></p>
 <p align="center">
   <a href="#快速开始">快速开始</a> · <a href="#一轮默写">一轮默写</a> · <a href="#复习规则">复习规则</a> · <a href="docs/deployment.md">部署指南</a>
